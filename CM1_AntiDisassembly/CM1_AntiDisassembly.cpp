@@ -1,13 +1,11 @@
 #include <stdio.h>
 #include <math.h>
 #include <windows.h>
-#include <io.h> // Required for _write() in Windows
+#include <io.h> 
 
     char input[64] = { 0 };
 
-    // ========================================================================
-    // 3. The Final Payload (Flag Verification)
-    // ========================================================================
+    //The Final Payload (Flag Verification)
     void ret_payload() {
         int i;
         int flag = 1; // Assume true until proven false
@@ -98,9 +96,7 @@
         ExitProcess(0);
     }
 
-    // ========================================================================
-    // 2. Return Pointer Abuse (Pivots to Payload)
-    // ========================================================================
+    // Return Pointer Abuse (Pivots to Payload)
     __declspec(naked) void ret_abuse_demo() {
         __asm {
             // Opaque predicate trick
@@ -114,9 +110,7 @@
         }
     }
 
-    // ========================================================================
-    // 1. SEH Payload (Pivots to Return Pointer Abuse)
-    // ========================================================================
+    // SEH Payload (Pivots to Return Pointer Abuse)
     __declspec(naked) void seh_payload() {
         __asm {
             // Opaque predicate trick
@@ -132,9 +126,6 @@
         }
     }
 
-    // ========================================================================
-    // MAIN ROUTINE
-    // ========================================================================
     int main() {
         int i, n;
 
@@ -169,13 +160,10 @@
             mov fs : [0] , esp
         }
 
-        // Hardware Exception Trigger (Divide by Zero via 'b=0')
-        // The OS catches this and routes directly to seh_payload
-        // Hardware Exception Trigger (Integer Divide by Zero)
-        // input[1] - input[1] will ALWAYS equal 0 at runtime, no matter what they type.
+        // Hardware Exception Trigger.
         if (((sizeof(input) * sizeof(input)) * (input[0] * 99)) / (input[1] * (input[1] - input[1])) >= 32) {
 
-            // --- DECOY BLOCK (Dead Code, never executes) ---
+            // DECOY BLOCK (Dead Code, never executes)
             __asm {
                 xor eax, eax
                 jz opaque_predicates1
@@ -185,7 +173,7 @@
 
             char data[] = { 'T', 'u', 'n', 'g', '_', 'T', 'u', 'n', 'g', '_', 'S', 'a', 'h', 'u', 'r', '_' };
             for (i = 0; i < 16; i++) {
-                input[i] = data[i]; // Actually assigns data to mislead static analysis
+                input[i] = data[i];
             }
 
             int ascii[] = {
