@@ -1,4 +1,4 @@
-# 🛡️ Custom Crackmes & Anti-Analysis Engineering
+# 🛡️ Custom Crackmes
 
 **Author:** Farhan Khan
 
